@@ -24,6 +24,7 @@ PAGES = (
     "my-work.html",
     "pioneer_logistic_case.html",
     "sites_prises.html",
+    "yokee-b2b-case.html",
     "index.html",
 )
 PUBLIC_ASSETS = ("legal/documents.css", "legal/documents.js")
