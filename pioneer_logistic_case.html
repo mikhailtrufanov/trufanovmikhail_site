@@ -41,6 +41,13 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кейс «Пионер Логистик» · Михаил Труфанов</title>
+  <!-- Фавиконки -->
+  <link rel="icon" href="./картинки/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./картинки/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="./картинки/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="./картинки/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="./картинки/safari-pinned-tab.svg" color="#E6A23C">
+  <link rel="manifest" href="./картинки/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1329,6 +1336,105 @@ header .nav,header.header .wrap{gap:16px}
   </style>
   <link rel="stylesheet" href="legal/documents.css">
   <script src="legal/documents.js" defer></script>
+
+  <style id="casenav-carousel-css">
+    /* "Все кейсы": infinite carousel of the index cases */
+    .casenav .row .cn-btn {
+      font: inherit;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .04em;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: color .16s
+    }
+
+    .casenav .row .cn-btn:hover {
+      color: var(--amber)
+    }
+
+    .casenav .others.cn-viewport {
+      display: block;
+      overflow: hidden;
+      padding: 4px 2px 6px;
+      margin: 20px -2px 0;
+      touch-action: pan-y
+    }
+
+    .casenav .cn-track {
+      --cn-per: 3;
+      --cn-gap: 18px;
+      display: flex;
+      gap: var(--cn-gap);
+      will-change: transform
+    }
+
+    .casenav .cn-track .ocard {
+      flex: 0 0 calc((100% - (var(--cn-per) - 1) * var(--cn-gap)) / var(--cn-per));
+      min-width: 0;
+      display: flex;
+      flex-direction: column
+    }
+
+    .casenav .cn-track .oimg {
+      height: auto;
+      aspect-ratio: 384 / 150;
+      overflow: hidden
+    }
+
+    .casenav .cn-track .oimg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center
+    }
+
+    .casenav .cn-track .obody {
+      flex: 1
+    }
+
+    .casenav .cn-track h4 {
+      margin-top: 2px
+    }
+
+    @media(max-width:980px) {
+      .casenav .cn-track {
+        --cn-per: 2
+      }
+    }
+
+    @media(max-width:760px) {
+      .casenav .cn-track {
+        --cn-per: 1
+      }
+
+      .casenav .row {
+        flex-wrap: nowrap;
+        gap: 10px
+      }
+
+      .casenav .row a,
+      .casenav .row .cn-btn {
+        font-size: 11px;
+        letter-spacing: 0;
+        white-space: nowrap
+      }
+    }
+
+    @media(max-width:360px) {
+      .casenav .row {
+        gap: 6px
+      }
+
+      .casenav .row a,
+      .casenav .row .cn-btn {
+        font-size: 10px
+      }
+    }
+  </style>
 </head>
 <body id="top">
 <header>
@@ -1504,37 +1610,50 @@ header .nav,header.header .wrap{gap:16px}
   <section class="casenav" id="cases">
     <div class="in">
       <div class="row">
-        <a href="casino_case.html">← <span class="ru">Предыдущий кейс</span><span class="en">Previous case</span></a>
+        <button type="button" class="cn-btn" data-cn="prev" aria-controls="cn-viewport">← <span class="ru">Предыдущий кейс</span><span class="en">Previous case</span></button>
         <a href="index.html#cases" class="all"><span class="ru">Все кейсы</span><span class="en">All cases</span></a>
-        <a href="Political_case_vibory2021.html"><span class="ru">Следующий кейс</span><span class="en">Next case</span> →</a>
+        <button type="button" class="cn-btn" data-cn="next" aria-controls="cn-viewport"><span class="ru">Следующий кейс</span><span class="en">Next case</span> →</button>
       </div>
       <span class="eyebrow"><span class="ru">Смотрите также</span><span class="en">See also</span></span>
       <h2><span class="ru">Другие кейсы</span><span class="en">Other cases</span></h2>
-      <div class="others">
-        <a class="ocard" href="case_marafon.html">
-          <div class="oimg"><img src="картинки/marathon-case-hero-01-runners.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="obody">
-            <span class="otag"><span class="ru">Спортивный маркетинг</span><span class="en">Sports marketing</span></span>
-            <h4><span class="ru">Galaxy Marathon 2019</span><span class="en">Galaxy Marathon 2019</span></h4>
-            <p><span class="ru">Рекламная кампания марафона</span><span class="en">Advertising campaign for the marathon</span></p>
-          </div>
-        </a>
-        <a class="ocard" href="MGU.html">
-          <div class="oimg"><img src="MGU_case/marine-academy-preview.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="obody">
-            <span class="otag"><span class="ru">Веб-разработка</span><span class="en">Web development</span></span>
-            <h4><span class="ru">Интернет-магазин курсов ДВМТЦ</span><span class="en">FEMTC online course store</span></h4>
-            <p><span class="ru">Интеграция сайта, 1С и учебной платформы</span><span class="en">Connecting a website, 1C and a learning platform</span></p>
-          </div>
-        </a>
-        <a class="ocard" href="Political_case_vibory2021.html">
-          <div class="oimg"><img src="political_case_media/political-case-hero-01-ballot.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="obody">
-            <span class="otag"><span class="ru">Политический маркетинг</span><span class="en">Political marketing</span></span>
-            <h4><span class="ru">Продвижение кандидата</span><span class="en">Promoting a candidate</span></h4>
-            <p><span class="ru">Медийная работа в избирательной кампании</span><span class="en">Media work for an election campaign</span></p>
-          </div>
-        </a>
+      <div class="others cn-viewport" id="cn-viewport" role="region" aria-roledescription="carousel" aria-label="Другие кейсы / Other cases">
+        <div class="cn-track">
+          <a class="ocard" href="Political_case_vibory2021.html">
+            <div class="oimg"><img src="./картинки/political-case-hero-01-ballot.webp" alt="Избирательная кампания" loading="lazy" decoding="async"></div>
+            <div class="obody">
+              <h4><span class="ru">Политический маркетинг</span><span class="en">Political marketing</span></h4>
+              <p><span class="ru">Избирательная кампания: стратегия в интернете и СМИ, контроль рисков и репутации. Кандидат победил.</span><span class="en">Election campaign: online and media strategy, risk and reputation control. The candidate won.</span></p>
+            </div>
+          </a>
+          <a class="ocard" href="case_marafon.html">
+            <div class="oimg"><img src="./картинки/marathon-case-hero-01-runners.webp" alt="Международный Владивостокский марафон" loading="lazy" decoding="async"></div>
+            <div class="obody">
+              <h4><span class="ru">Международный Владивостокский марафон</span><span class="en">Vladivostok International Marathon</span></h4>
+              <p><span class="ru">Работа на международных рекламных площадках. Привлечение участников со всего мира.</span><span class="en">Campaigns on international ad platforms. Attracting runners from all over the world.</span></p>
+            </div>
+          </a>
+          <a class="ocard" href="MGU.html">
+            <div class="oimg"><img src="./MGU_case/marine-academy-preview.webp" alt="ДВМТЦ / FEMTC" loading="lazy" decoding="async"></div>
+            <div class="obody">
+              <h4><span class="ru">Интернет-магазин курсов</span><span class="en">Online course store</span></h4>
+              <p><span class="ru">ДВМТЦ: связали сайт, 1С и iSpring Learn. Автоматизировали оформление заявок, оплату и доступ к курсам.</span><span class="en">FEMTC: connected the website, 1C and iSpring Learn to automate applications, payment and course access.</span></p>
+            </div>
+          </a>
+          <a class="ocard" href="casino_case.html">
+            <div class="oimg"><img src="./картинки/casino-case-preview.webp" alt="Tigre de Cristal" loading="lazy" decoding="async"></div>
+            <div class="obody">
+              <h4><span class="ru">Игровая зона</span><span class="en">Gaming zone</span></h4>
+              <p><span class="ru">Tigre de Cristal: продвижение с нуля, работа с ФАС и медийными рисками, интеграции в ТВ и СМИ.</span><span class="en">Tigre de Cristal: promotion from scratch, work with the regulator and media risks, TV and press integrations.</span></p>
+            </div>
+          </a>
+          <a class="ocard" href="yokee-b2b-case.html">
+            <div class="oimg"><img src="./yokee%20case/yokee-b2b-preview.webp" alt="YOKEEOPT" loading="lazy" decoding="async"></div>
+            <div class="obody">
+              <h4><span class="ru">Онлайн платформа для оптовых продаж</span><span class="en">Online wholesale platform</span></h4>
+              <p><span class="ru">Сайт - торговая B2B платформа для оптовой компании азиатских сладостей и снеков</span><span class="en">A B2B e-commerce platform for an Asian sweets and snacks wholesaler.</span></p>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1585,6 +1704,92 @@ header .nav,header.header .wrap{gap:16px}
       if (brand && brand.getAttribute('href') === '#top') {
         brand.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       }
+    })();
+  </script>
+
+  <script id="casenav-carousel-js">
+    (() => {
+      const viewport = document.getElementById('cn-viewport');
+      if (!viewport) return;
+      const track = viewport.querySelector('.cn-track');
+      const nav = viewport.closest('.casenav');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const DURATION = 450;
+      let busy = false;
+
+      const step = () => {
+        const card = track.firstElementChild;
+        return card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      };
+      const perView = () => Math.max(1, Math.round(viewport.clientWidth / step()));
+
+      function syncFocus() {
+        const visible = perView();
+        Array.from(track.children).forEach((card, i) => {
+          const shown = i < visible;
+          card.tabIndex = shown ? 0 : -1;
+          card.setAttribute('aria-hidden', String(!shown));
+        });
+      }
+
+      function slide(dir) {
+        if (busy) return;
+        const cards = track.children;
+        if (cards.length < 2) return;
+        const animate = !reduce.matches;
+        if (!animate) {
+          dir > 0 ? track.appendChild(track.firstElementChild) : track.prepend(track.lastElementChild);
+          syncFocus();
+          return;
+        }
+        busy = true;
+        const s = step();
+        if (dir < 0) {
+          track.style.transition = 'none';
+          track.prepend(track.lastElementChild);
+          track.style.transform = `translateX(${-s}px)`;
+          track.getBoundingClientRect();
+        }
+        track.style.transition = `transform ${DURATION}ms cubic-bezier(.4, 0, .2, 1)`;
+        track.style.transform = dir > 0 ? `translateX(${-s}px)` : 'translateX(0)';
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          track.removeEventListener('transitionend', finish);
+          track.style.transition = 'none';
+          if (dir > 0) track.appendChild(track.firstElementChild);
+          track.style.transform = 'translateX(0)';
+          track.getBoundingClientRect();
+          track.style.transition = '';
+          busy = false;
+          syncFocus();
+        };
+        track.addEventListener('transitionend', finish);
+        setTimeout(finish, DURATION + 120);
+      }
+
+      nav.querySelectorAll('[data-cn]').forEach(button => {
+        button.addEventListener('click', () => slide(button.dataset.cn === 'next' ? 1 : -1));
+      });
+
+      // swipe on touch screens
+      let x0 = null, y0 = null, swiped = false;
+      viewport.addEventListener('touchstart', e => {
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false;
+      }, { passive: true });
+      viewport.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; slide(dx < 0 ? 1 : -1); }
+        x0 = null;
+      });
+      viewport.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+
+      // keep the overflow container from scrolling when a card gets focus
+      viewport.addEventListener('scroll', () => { viewport.scrollLeft = 0; });
+      window.addEventListener('resize', syncFocus);
+      syncFocus();
     })();
   </script>
 </body>

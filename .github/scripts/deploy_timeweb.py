@@ -14,16 +14,16 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MEDIA_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".mp4", ".webm", ".avif"}
+MEDIA_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".mp4", ".webm", ".avif", ".ico", ".webmanifest"}
 PAGES = (
     "Political_case_vibory2021.html",
-    "case.html",
     "case_marafon.html",
     "casino_case.html",
     "MGU.html",
     "my-work.html",
     "pioneer_logistic_case.html",
     "sites_prises.html",
+    "yokee-b2b-case.html",
     "index.html",
 )
 PUBLIC_ASSETS = ("legal/documents.css", "legal/documents.js")
@@ -79,6 +79,15 @@ def portfolio_images(content):
             yield work["cover"]
 
 
+def manifest_icons(manifest_path):
+    """Icons listed in a web app manifest, resolved relative to the manifest file."""
+    data = json.loads((ROOT / manifest_path).read_text(encoding="utf-8"))
+    for icon in data.get("icons", []):
+        path = local_media(icon["src"], Path(manifest_path))
+        if path:
+            yield path
+
+
 def site_files():
     tracked = set(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().rstrip("\0").split("\0"))
     for path in (*PAGES, *PUBLIC_ASSETS):
@@ -99,6 +108,12 @@ def site_files():
                 if path not in tracked or not (ROOT / path).is_file():
                     raise ValueError(f"Missing or untracked media: {page} -> {path}")
                 media.add(path)
+
+    for manifest in [path for path in media if path.endswith(".webmanifest")]:
+        for path in manifest_icons(manifest):
+            if path not in tracked or not (ROOT / path).is_file():
+                raise ValueError(f"Missing or untracked manifest icon: {manifest} -> {path}")
+            media.add(path)
 
     return sorted(media | set(PUBLIC_ASSETS)) + sorted(page for page in PAGES if page != "index.html") + ["index.html"]
 
