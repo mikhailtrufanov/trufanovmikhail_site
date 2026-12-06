@@ -4,3 +4,6 @@ trufanov_site-2.zip
 
 # Local-only mail handler and dependencies
 /forms/
+__pycache__/
+~$*
+main
