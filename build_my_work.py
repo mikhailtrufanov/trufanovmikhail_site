@@ -185,7 +185,7 @@ def build_works() -> list[dict]:
     priority = {
         slug: index
         for index, slug in enumerate((
-            "fish-elbrus", "MGU", "yokee-b2b", "vodnik", "lichnyj-kabinet-pl", "sem",
+            "fish-elbrus", "MGU", "fireline", "yokee-b2b", "vodnik", "lichnyj-kabinet-pl", "sem",
         ))
     }
     return sorted(works, key=lambda work: priority.get(work["slug"], len(priority)))

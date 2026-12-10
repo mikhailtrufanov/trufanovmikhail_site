@@ -7,3 +7,6 @@ trufanov_site-2.zip
 __pycache__/
 ~$*
 main
+
+# Секреты формы для тестового домена — загружать на хостинг вручную
+/trufanov-private/
